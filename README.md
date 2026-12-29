@@ -74,6 +74,7 @@ The projects below offer custom backends or plugin patterns for specific tools.
 | [mise-action](https://github.com/jdx/mise-action) | Official mise GitHub Action for running mise tasks and workflows in CI. |
 | [mise-buildkite-plugin](https://github.com/buildkite-plugins/mise-buildkite-plugin) | A Buildkite plugin for running mise tasks and workflows in Buildkite pipelines. |
 | [workflows](https://github.com/lumirelle/workflows) | Reusable GitHub Actions workflows for mise-based CI, coverage, and release pipelines. |
+| [git-auto-commit-action](https://github.com/stefanzweifel/git-auto-commit-action) | A GitHub Action that commits and pushes changes made during a workflow run back to the repository, for example regenerated files or lockfile updates. |
 
 ### Git hooks
 

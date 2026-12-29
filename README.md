@@ -21,12 +21,13 @@
 This page lists community tools and projects in the mise ecosystem.
 
 These are external resources that complement mise or extend its capabilities.
-They are are maintained independently by their respective authors.
+They are maintained independently by their respective authors.
 
 ### Shell completion
 
-[mise-completions](https://github.com/alltuner/mise-completions-sync) provides community-maintained
-completion definitions for mise tools across a wide range of shells.
+mise has built-in completion for its own commands, flags, tools, versions and task names, for bash, fish, nushell, PowerShell and zsh (`mise completion`).
+
+[mise-completions](https://github.com/alltuner/mise-completions-sync) fills the gaps: it writes completion files for installed tools in Zsh, Bash and Fish.
 
 ### Community guides and tutorials
 
@@ -47,7 +48,7 @@ The projects below offer custom backends or plugin patterns for specific tools.
 | [mise-ghcup](https://github.com/wasp-lang/mise-ghcup) | Installs Haskell tools through GHCup via a mise backend plugin. |
 | [mise-gno](https://github.com/junghoon-vans/mise-gno) | Installs and pins Gno CLI tools via a mise backend plugin. |
 | [mise-krew](https://github.com/soupglasses/mise-krew) | Installs krew, the kubectl plugin manager, via mise. |
-| [mise-nix](https://github.com/jbadeau/mise-nix) | Nix integration for mise. |
+| [mise-nix](https://github.com/jbadeau/mise-nix) | Nix backend plugin for mise. mise has had an experimental built-in `nix:` backend since v2026.12.15, which overlaps with this plugin. No releases are published. |
 | [mise-oxc](https://github.com/malept/mise-oxc) | Installs the oxc JavaScript linter and formatter via mise. |
 | [mise-shdoc](https://github.com/shunk031/mise-shdoc) | Installs `shdoc` documentation tooling via mise for shell script documentation generation. |
 | [mise-php](https://github.com/verzly/mise-php) | Installs PHP via mise. |
@@ -56,16 +57,13 @@ The projects below offer custom backends or plugin patterns for specific tools.
 | [mise-mariadb](https://github.com/verzly/mise-mariadb) | MariaDB version manager plugin for mise. |
 | [mise-selene](https://github.com/quentin-rodriguez/mise-selene) | Installs the Selene Lua static analyzer via mise. |
 | [mise-expert](https://github.com/quentin-rodriguez/mise-expert) | Installs Expert, the Elixir language server, via mise. |
-| [mise-uvtool](https://github.com/michaelprowacki/mise-uvtool) | Installs Python tools via `uv`. Credentials are currently hardcoded; keyring support is not implemented. A patch or fork adding keyring integration is worth investigating. |
+| [mise-uvtool](https://github.com/michaelprowacki/mise-uvtool) | **Obsolete.** Since mise v2026.11.10, the `pypi:` backend supports private uv indexes natively (`indexes` and `sources` tool options), so this plugin is no longer needed. Its last commit is from August 2025. |
 | [mise-vite-plus](https://github.com/markmals/mise-vite-plus) | Integrates the Vite+ unified web development toolchain with mise. |
 | [mise-ovhcloud-cli](https://github.com/pAkalpa/mise-ovhcloud-cli) | Provides an OVHcloud CLI backend for mise, enabling OVHcloud-specific tooling installs and configuration. |
 | [mise-cf-terraforming](https://github.com/pAkalpa/mise-cf-terraforming) | Cloudflare Terraforming plugin for mise to terraform existing Cloudflare resources. |
-| [poissonnier](https://github.com/dljsjr/poissonnier) | A mise plugin focused on Rust toolchain management. |
+| [poissonnier](https://github.com/dljsjr/poissonnier) | A fish shell plugin that integrates mise-en-place with fish: it auto-activates mise in directories with local configs and wraps `mise x`/`mise exec`. Installed with fisher. |
 | [vfox-mongod](https://github.com/echocat/vfox-mongod) | Installs MongoDB using the vfox backend for mise. |
 | [zim-mise](https://github.com/joke/zim-mise) | Integrates Zim wiki tooling with mise for documentation and note-taking workflows. |
-
-> [!Note]
-> `mise-uvtool` is particularly useful for scenarios like private PyPI support, as `mise` already provides a built-in solution for public packages via `uv tool` (using the `pipx` backend with `uvx=true`). While it currently lacks keyring integration, it offers a solid foundation, making it a worthwhile option to avoid starting from scratch.
 
 ### CI automation
 
@@ -110,7 +108,7 @@ If you are already using mise, a few adjacent projects from jdx are also worth a
 - [usage](https://github.com/jdx/usage) for CLI specification and documentation patterns
 - [pitchfork](https://github.com/jdx/pitchfork) for managing project daemons with a strong developer-experience focus
 - [communique](https://github.com/jdx/communique) for generating editorialized release notes from git history and pull requests.
-- [Aube](https://github.com/aubepkg/aube) is a fast Node.js package manager.
+- [aube](https://github.com/aubepkg/aube) is a fast Node.js package manager, built by jdx.
 
 They solve different problems, but they share the same focus on practical developer experience and can fit naturally into task-driven repositories.
 
@@ -118,10 +116,10 @@ They solve different problems, but they share the same focus on practical develo
 > [hk](https://github.com/jdx/hk) is interesting and fast, but if your main goal is to replace `pre-commit`, [prek](https://github.com/j178/prek) deserves stronger consideration. Its biggest practical advantage is compatibility with existing `pre-commit` setups, which lowers migration cost significantly. GitHub star counts also point to a stronger current adoption curve: `prek` is around 7k stars, while `hk` is around 700. That does not settle the technical comparison on its own, but combined with `pre-commit` compatibility it makes `prek` an easier recommendation for teams that want faster hook execution without rewriting their current hook definitions.
 
 > [!Note]
-> The lead maintainer of `mise` is now working full-time on these open source tools. Funding this product or subscribing to its services is the primary way to support the ongoing development and maintenance of the `mise` ecosystem.
+> The lead maintainer of `mise`, Jeff Dickey (jdx), works at [Entire](https://entire.io), which is the title sponsor of his open source work ([sponsors](https://jdx.dev/sponsors.html)). Funding this product or subscribing to its services is the primary way to support the ongoing development and maintenance of the `mise` ecosystem.
 
 > [!Note]
-> **en.dev** is "The Developer Tooling Company," an enterprise dedicated to building the world's best developer tools for the next decade. It serves as the official home for `mise`, `aube`, `usage`, `pitchfork`, and `communique`. Supporting **en.dev** through sponsorships or product adoption ensures these high-performance open-source solutions remain sustainable, viable, and continuously improved.
+> **en.dev** has moved to [jdx.dev](https://jdx.dev). The `mise`, `aube`, `usage`, `pitchfork` and `communique` projects are built by jdx, whose employer is Entire.
 
 ### Task libraries and configuration patterns
 

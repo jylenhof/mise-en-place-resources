@@ -69,8 +69,8 @@ The projects below offer custom backends or plugin patterns for specific tools.
 
 | Project | Description |
 |---------|-------------|
-| [mise-update-tool](https://github.com/jylenhof/mise-update-tool) | A GitHub Action that upgrades tools from your local mise config with `mise upgrade --bump --local` and optionally opens pull requests when config files change. mise itself is working on a self-upgrading workflow (`mise bump --pr`), currently experimental, which may make this action unnecessary. |
-| [mise-bump-action](https://github.com/sgash708/mise-bump-action) | A GitHub Action that keeps mise-managed tools (`mise.toml`) up to date by opening one Dependabot-style pull request per outdated tool. Presented as a lighter alternative to Renovate. The same mise self-upgrading work (`mise bump --pr`) is in progress upstream, currently experimental. |
+| [mise-update-tool](https://github.com/jylenhof/mise-update-tool) | A GitHub Action that upgrades tools from your local mise config with `mise upgrade --bump --local` and optionally opens pull requests when config files change. mise itself now has automated update pull requests (`mise upgrade --pr`, grouped by ecosystem), currently experimental, which may make this action unnecessary. |
+| [mise-bump-action](https://github.com/sgash708/mise-bump-action) | A GitHub Action that keeps mise-managed tools (`mise.toml`) up to date by opening one Dependabot-style pull request per outdated tool. Presented as a lighter alternative to Renovate. mise's built-in equivalent (`mise upgrade --pr`, grouped update pull requests) is experimental upstream, and its configuration and generated workflow may change between releases. |
 | [mise-action](https://github.com/jdx/mise-action) | Official mise GitHub Action for running mise tasks and workflows in CI. |
 | [mise-buildkite-plugin](https://github.com/buildkite-plugins/mise-buildkite-plugin) | A Buildkite plugin for running mise tasks and workflows in Buildkite pipelines. |
 | [workflows](https://github.com/lumirelle/workflows) | Reusable GitHub Actions workflows for mise-based CI, coverage, and release pipelines. |

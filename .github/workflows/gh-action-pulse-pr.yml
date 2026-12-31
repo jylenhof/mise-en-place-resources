@@ -3,8 +3,9 @@ name: gh-action-pulse PR
 
 on:
   schedule:
-    # Wednesday 12:00 Europe/Paris. GitHub cron is UTC-only: 10:00 UTC during CEST, 11:00 UTC during CET.
-    - cron: '0 10 * * 3'
+    # Wednesday ~12:00 Europe/Paris. Off the top of the hour to avoid GitHub's peak-load delays.
+    # GitHub cron is UTC-only: 10:07 UTC during CEST, 11:07 UTC during CET.
+    - cron: '7 10 * * 3'
   workflow_dispatch:
     inputs:
       mise_version:

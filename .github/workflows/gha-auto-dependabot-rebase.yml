@@ -21,6 +21,8 @@ concurrency:
 jobs:
   auto-rebase:
     name: rebase oldest outdated dependabot PR
+    # Scheduled runs also execute in forks; skip them there.
+    if: ${{ github.repository == 'jylenhof/mise-en-place-resources' }}
     permissions:
       contents: read # compare PR heads with their base branch
       pull-requests: read # list open Dependabot PRs

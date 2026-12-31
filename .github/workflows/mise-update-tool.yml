@@ -38,6 +38,8 @@ defaults:
 jobs:
   upgrade:
     name: Upgrade local mise tools
+    # Scheduled runs also execute in forks; skip them there (no app secrets).
+    if: ${{ github.repository == 'jylenhof/mise-en-place-resources' }}
     runs-on: ubuntu-24.04
     environment: github-app
     timeout-minutes: 10
